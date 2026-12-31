@@ -110,19 +110,6 @@
 
     <p id="dash-intro" class="mt-6 max-w-2xl text-[14px] leading-relaxed text-foreground/70"></p>
 
-    <!-- site feature toggles: Hunky-dory admin only -->
-    <div id="feature-panel" class="mt-6 hidden flex-wrap items-center justify-between gap-4 rounded-[var(--radius)] border border-border bg-card p-5">
-      <div>
-        <p class="field-label">Homepage feature</p>
-        <p class="mt-2 font-heading text-[14px] font-bold">Berlin / Bearlin animation</p>
-        <p class="mt-1 text-[12.5px] leading-relaxed text-foreground/60">The hero title flips between the two words on a loop. Turn it off and it just reads Berlin.</p>
-      </div>
-      <label class="inline-flex cursor-pointer items-center gap-3">
-        <span id="flip-toggle-label" class="font-heading text-[11px] uppercase tracking-[0.14em] text-foreground/60">Loading…</span>
-        <input type="checkbox" id="flip-toggle" class="h-5 w-9 cursor-pointer accent-terracotta" disabled>
-      </label>
-    </div>
-
     <!-- add booking: Hunky-dory admin only -->
     <form id="booking-form" class="mt-8 hidden grid gap-4 rounded-[var(--radius)] border border-border bg-card p-5 sm:grid-cols-2 lg:grid-cols-4">
       <div><span class="field-label">Guest</span><input name="guest" required class="date-field mt-2 px-3 font-heading text-[14px]" placeholder="Name or initials"></div>
@@ -257,8 +244,6 @@ function enterDash(){
   document.getElementById('dash').classList.remove('hidden');
 
   const isAdmin = actor.role === 'admin';
-  document.getElementById('feature-panel').classList.toggle('hidden', !isAdmin);
-  document.getElementById('feature-panel').classList.toggle('flex', isAdmin);
   document.getElementById('booking-form').classList.toggle('hidden', !isAdmin);
   document.getElementById('booking-form').classList.toggle('grid', isAdmin);
   document.getElementById('total-panel').classList.toggle('hidden', !isAdmin);
@@ -276,7 +261,7 @@ function enterDash(){
     document.getElementById('col-addedby').classList.add('hidden');
   }
 
-  initDb().then(() => { loadFlipSetting(); loadBookings(); });
+  initDb().then(() => { loadBookings(); });
 }
 
 function switchActor(){
@@ -292,22 +277,6 @@ function switchActor(){
 document.getElementById('login-form').addEventListener('submit', () => {
   setActorFromPassword(document.getElementById('email-input').value.trim(), document.getElementById('password-input').value.trim());
 });
-
-async function loadFlipSetting(){
-  if (actor.role !== 'admin') return;
-  const toggle = document.getElementById('flip-toggle');
-  const label = document.getElementById('flip-toggle-label');
-  if (!db){ label.textContent = 'Unavailable'; return; }
-  try {
-    const doc = await db.doc('settings/features').get();
-    const on = doc.exists ? (doc.data().cityFlip !== false) : true;
-    toggle.checked = on;
-    toggle.disabled = false;
-    label.textContent = on ? 'On' : 'Off';
-  } catch(e){
-    label.textContent = 'Unavailable';
-  }
-}
 
 async function initDb(){
   try {
@@ -507,19 +476,6 @@ document.getElementById('booking-form').addEventListener('submit', async (e) => 
     loadBookings();
   } catch(err){
     status.textContent = 'Could not save: ' + (err && err.message ? err.message : err);
-  }
-});
-
-document.getElementById('flip-toggle').addEventListener('change', async (e) => {
-  if (!db || actor.role !== 'admin') return;
-  const on = e.target.checked;
-  const label = document.getElementById('flip-toggle-label');
-  label.textContent = on ? 'On' : 'Off';
-  try {
-    await db.doc('settings/features').set({ cityFlip: on }, { merge: true });
-  } catch(err){
-    e.target.checked = !on;
-    label.textContent = !on ? 'On' : 'Off';
   }
 });
 

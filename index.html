@@ -70,7 +70,7 @@
           <p class="eyebrow">Independent apartments · Berlin · Since 2010</p>
           <h1 class="mt-6 display text-[clamp(3.2rem,9vw,7.4rem)]">
             <span class="block">Stay</span>
-            <span class="block"><span class="serif-accent pr-2 text-terracotta">in</span><span id="city-word" class="city-flip">Berlin</span></span>
+            <span class="block"><span class="serif-accent pr-2 text-terracotta">in</span>Berlin</span>
           </h1>
           <p class="mt-6 max-w-[42ch] text-[16px] leading-relaxed text-foreground/70 sm:text-[17px]">Find your place in the city. Ten apartments with their own kitchens and front doors in Prenzlauer Berg, Friedrichshain and Pankow — booked directly with the people who look after them.</p>
         </div>
@@ -604,38 +604,6 @@
 
 </main>
 
-<script>
-(function(){
-  var el = document.getElementById('city-word');
-  if (!el) return;
-  var words = ['Berlin', 'Bearlin'];
-  var i = 0;
-  var timer = setInterval(function(){
-    el.classList.add('is-swapping');
-    setTimeout(function(){
-      i = (i + 1) % words.length;
-      el.textContent = words[i];
-      el.classList.remove('is-swapping');
-    }, 350);
-  }, 2600);
-  // settings/features.cityFlip (set from the Hunky-dory admin dashboard) locks this to
-  // "Bearlin" and stops the playful animation, instead of being write-only.
-  (async function(){
-    try {
-      var db = await claude.use('db');
-      if (!db) return;
-      var snap = await db.doc('settings/features').get();
-      var features = snap.exists ? snap.data() : {};
-      if (features.cityFlip) {
-        clearInterval(timer);
-        el.classList.remove('is-swapping');
-        el.textContent = 'Bearlin';
-      }
-    } catch (e) { /* flag just stays off, animation keeps cycling */ }
-  })();
-})();
-</script>
-
 <footer class="mt-0 border-t border-border bg-foreground text-background">
   <div class="container-x py-14">
     <div class="grid gap-10 lg:grid-cols-12">
@@ -668,7 +636,7 @@
       </div>
     </div>
     <div class="mt-12 flex flex-col gap-3 border-t border-background/15 pt-6 text-[12px] text-background/45 sm:flex-row sm:items-center sm:justify-between">
-      <p>Private pitch preview · <span class="num text-background/60">v1.2</span> · internal concept, not the live site</p>
+      <p>Private pitch preview · <span class="num text-background/60">v1.3</span> · internal concept, not the live site</p>
       <p>Enquiries are requests, not confirmed reservations. Rates shown are indicative demonstration figures.</p>
     </div>
     <details class="mt-5 border-t border-background/10 pt-5 text-[11px] leading-relaxed text-background/35">
@@ -677,7 +645,8 @@
         <div class="flex gap-2"><dt class="num shrink-0 text-background/50">v1.0</dt><dd>First structural pass — real base44 layout and copy, no booking logic.</dd></div>
         <div class="flex gap-2"><dt class="num shrink-0 text-background/50">v1.1</dt><dd>Admin dashboard with real shared bookings, Berlin/Bearlin hero toggle, full-listing links, direct-checkout preview, Stay-in-Berlin lockup.</dd></div>
         <div class="flex gap-2"><dt class="num shrink-0 text-background/50">v1.2</dt><dd>Real enquiry form (Netlify Forms) in place of mailto links, with email fallback; fixed two small bugs found in a QA pass.</dd></div>
-        <div class="flex gap-2"><dt class="num shrink-0 text-background/50">v1.3</dt><dd>Planned — Airbnb sync, live Stripe checkout, Stay-in-Berlin branding on the Stripe page.</dd></div>
+        <div class="flex gap-2"><dt class="num shrink-0 text-background/50">v1.3</dt><dd>Working check-in/check-out picker on the checkout page with proper date validation; real photos on all ten apartments; removed the Berlin/Bearlin hero toggle.</dd></div>
+        <div class="flex gap-2"><dt class="num shrink-0 text-background/50">v1.4</dt><dd>Planned — Airbnb sync, live Stripe checkout, Stay-in-Berlin branding on the Stripe page.</dd></div>
       </dl>
     </details>
   </div>

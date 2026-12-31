@@ -49,6 +49,15 @@ a{color:inherit;text-decoration:none;}
 
 .field-label{font-family:var(--font-heading);text-transform:uppercase;letter-spacing:.2em;color:hsl(var(--muted-foreground));font-size:9.5px;font-weight:600;display:block;}
 .date-field{border-radius:var(--radius);border:1px solid hsl(var(--border));background-color:hsl(var(--card));text-align:left;align-items:center;gap:.75rem;width:100%;height:54px;padding-left:1rem;padding-right:1rem;display:flex;cursor:default;}
+/* input[type=date] has its own internal layout (text segments + the calendar
+   icon); forcing display:flex on it the way the line above does for ordinary
+   text fields breaks that internal layout in Safari/WebKit specifically,
+   leaving the calendar icon invisible — the field looks dead with nothing to
+   click. Give date fields their native block display back and make sure the
+   icon stays visible everywhere. */
+input[type="date"].date-field{display:block;cursor:pointer;}
+input[type="date"].date-field::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer;margin-left:.5rem;}
+input[type="date"].date-field::-webkit-datetime-edit{padding:0;}
 
 .btn,.btn-acid,.btn-ink,.btn-line{font-family:var(--font-heading);text-transform:uppercase;letter-spacing:.16em;border-radius:2px;justify-content:center;align-items:center;gap:.5rem;font-size:11px;font-weight:600;display:inline-flex;transition:all .3s cubic-bezier(.4,0,.2,1);border-width:0;cursor:pointer;}
 .btn{padding:.875rem 1.5rem;background:transparent;}
