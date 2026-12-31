@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prenzlauer Berg neighbourhood guide — Stay in Berlin</title>
+<link rel="stylesheet" href="css/fonts.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          background: 'hsl(var(--background) / <alpha-value>)',
+          foreground: 'hsl(var(--foreground) / <alpha-value>)',
+          card: 'hsl(var(--card) / <alpha-value>)',
+          muted: 'hsl(var(--muted) / <alpha-value>)',
+          'muted-foreground': 'hsl(var(--muted-foreground) / <alpha-value>)',
+          accent: 'hsl(var(--accent) / <alpha-value>)',
+          'accent-foreground': 'hsl(var(--accent-foreground) / <alpha-value>)',
+          terracotta: 'hsl(var(--terracotta) / <alpha-value>)',
+          border: 'hsl(var(--border) / <alpha-value>)',
+        },
+        fontFamily: {
+          heading: ['"Bricolage Grotesque"', 'sans-serif'],
+          sans: ['"Instrument Sans"', 'sans-serif'],
+          serif: ['"Instrument Serif"', 'serif'],
+        },
+      },
+    },
+  };
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-background">
+
+<header class="sticky top-0 z-50 border-b border-border bg-background/92 backdrop-blur-md">
+  <div class="container-x flex h-[70px] items-center justify-between gap-6">
+    <a class="flex items-baseline gap-2.5" href="index.html">
+      <span class="font-heading text-[17px] font-extrabold uppercase leading-none tracking-[-0.02em] sm:text-[19px]">Stay-in-Berlin</span>
+      <span class="hidden text-[9px] font-medium uppercase leading-none tracking-[0.24em] text-muted-foreground md:block">Holiday apartments</span>
+    </a>
+    <nav class="hidden items-center gap-7 lg:flex">
+      <a class="font-heading text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors text-foreground/60 hover:text-foreground" href="index.html#apartments">Apartments</a>
+      <a class="font-heading text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors text-foreground/60 hover:text-foreground" href="index.html#neighbourhoods">Neighbourhoods</a>
+      <a class="font-heading text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors text-foreground/60 hover:text-foreground" href="contact.html">Contact</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a class="btn-ink hidden px-5 py-3 sm:inline-flex" href="contact.html">Book now</a>
+      <button type="button" onclick="document.getElementById('mobile-nav').classList.toggle('open')" class="flex h-10 w-10 items-center justify-center border border-border lg:hidden" aria-label="Open menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-nav" class="flex-col gap-1 border-t border-border bg-background px-5 py-4 lg:hidden">
+    <a class="py-2 font-heading text-[12px] font-semibold uppercase tracking-[0.18em]" href="index.html#apartments">Apartments</a>
+    <a class="py-2 font-heading text-[12px] font-semibold uppercase tracking-[0.18em]" href="index.html#neighbourhoods">Neighbourhoods</a>
+    <a class="py-2 font-heading text-[12px] font-semibold uppercase tracking-[0.18em]" href="contact.html">Contact</a>
+    <a class="btn-ink mt-2 justify-center px-5 py-3" href="contact.html">Book now</a>
+  </div>
+</header>
+
+<main>
+  <section class="bg-accent text-accent-foreground">
+    <div class="container-x grid gap-8 py-14 sm:py-16 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-7">
+        <div class="flex items-center gap-3"><span class="num text-[11px] tracking-[0.1em] text-terracotta">01</span><span class="eyebrow">Neighbourhood guide</span></div>
+        <h1 class="mt-3 font-heading text-[clamp(2.2rem,5.6vw,4rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.045em]">Prenzlauer Berg</h1>
+        <p class="mt-3 font-serif text-[19px] italic text-foreground/70">Altbau ceilings, wide avenues, coffee at eight</p>
+        <p class="mt-5 max-w-xl text-[15px] leading-relaxed text-foreground/75">Seven of our ten apartments sit here, between Mauerpark and the planetarium — the part of Berlin most people picture when they picture Berlin: stucco façades, wide tree-lined streets, corner cafés that fill up on a Sunday and courtyards you only find once you're looking for them.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a class="btn-ink" href="#apartments-here">See the apartments here</a>
+          <a class="btn border border-foreground/30 px-6 py-3.5 hover:border-foreground" href="index.html#neighbourhoods">Compare all three districts</a>
+        </div>
+      </div>
+      <div class="lg:col-span-5">
+        <div class="frame overflow-hidden rounded-[6px]"><img src="images/nb-prenzlauerberg.jpg" alt="A tree-lined avenue in Prenzlauer Berg, Berlin" class="aspect-[4/3] w-full object-cover"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-background">
+    <div class="container-x">
+      <p class="eyebrow">Settling in</p>
+          <p class="mt-5 max-w-2xl text-[14.5px] leading-relaxed text-foreground/70">It's a residential district first and a destination second, which is exactly the point. You're a short walk from Mauerpark and its Sunday flea market and open-air karaoke, close to the Kulturbrauerei's cinema and events, and a few minutes from the planetarium on Prenzlauer Allee. Most of what you'd want for an evening — bakeries, small restaurants, a decent Spätkauf for a late beer — is within a few streets of wherever you're staying.</p>
+          <p class="mt-5 max-w-2xl text-[14.5px] leading-relaxed text-foreground/70">Getting around is easy: the tram network reaches most of our addresses directly, and it's a short ride or a twenty-minute walk into Mitte from most of them. The apartments themselves are spread across a few different streets in the district rather than clustered on one block, so the exact walk varies — check each listing below for specifics.</p>
+    </div>
+  </section>
+
+  <section id="apartments-here" class="section bg-background border-t border-border">
+    <div class="container-x">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <h2 class="font-heading text-[clamp(1.6rem,3.2vw,2.4rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.04em]">7 Apartments in Prenzlauer Berg</h2>
+        <p class="text-[13px] text-foreground/55">Click any apartment to pick dates and book direct.</p>
+      </div>
+      <div class="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
+          <a href="checkout.html?apt=GG" class="group block">
+            <div class="frame relative overflow-hidden rounded-[6px]">
+              <img src="images/gg-studio.jpg" alt="Garden Studio Holiday Apartment" class="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
+              <span class="absolute left-2.5 top-2.5 bg-background/95 px-2 py-1 font-heading text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground">GG</span>
+            </div>
+            <p class="mt-2.5 font-heading text-[14px] font-bold leading-tight text-foreground">Garden Studio Holiday Apartment</p>
+            <p class="mt-1 text-[12px] text-foreground/60"><span class="num">€89</span>/night · pick dates</p>
+          </a>
+          <a href="checkout.html?apt=GS" class="group block">
+            <div class="frame relative overflow-hidden rounded-[6px]">
+              <img src="images/gs-studio.jpg" alt="Studio Holiday Apartment" class="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
+              <span class="absolute left-2.5 top-2.5 bg-background/95 px-2 py-1 font-heading text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground">GS</span>
+            </div>
+            <p class="mt-2.5 font-heading text-[14px] font-bold leading-tight text-foreground">Studio Holiday Apartment</p>
+            <p class="mt-1 text-[12px] text-foreground/60"><span class="num">€85</span>/night · pick dates</p>
+          </a>
+          <a href="checkout.html?apt=G3" class="group block">
+            <div class="frame relative overflow-hidden rounded-[6px]">
+              <img src="images/g3-kitchen.jpg" alt="Studio Holiday Apartment" class="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
+              <span class="absolute left-2.5 top-2.5 bg-background/95 px-2 py-1 font-heading text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground">G3</span>
+            </div>
+            <p class="mt-2.5 font-heading text-[14px] font-bold leading-tight text-foreground">Studio Holiday Apartment</p>
+            <p class="mt-1 text-[12px] text-foreground/60"><span class="num">€79</span>/night · pick dates</p>
+          </a>
+          <a href="checkout.html?apt=G4" class="group block">
+            <div class="frame relative overflow-hidden rounded-[6px]">
+              <img src="images/g4-apartment.jpg" alt="2 Bedroom Garden Holiday Apartment" class="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
+              <span class="absolute left-2.5 top-2.5 bg-background/95 px-2 py-1 font-heading text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground">G4</span>
+            </div>
+            <p class="mt-2.5 font-heading text-[14px] font-bold leading-tight text-foreground">2 Bedroom Garden Holiday Apartment</p>
+            <p class="mt-1 text-[12px] text-foreground/60"><span class="num">€139</span>/night · pick dates</p>
+          </a>
+          <a href="checkout.html?apt=D1" class="group block">
+            <div class="frame relative overflow-hidden rounded-[6px]">
+              <img src="images/d1-bedroom.jpg" alt="Two Room Holiday Apartment" class="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
+              <span class="absolute left-2.5 top-2.5 bg-background/95 px-2 py-1 font-heading text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground">D1</span>
+            </div>
+            <p class="mt-2.5 font-heading text-[14px] font-bold leading-tight text-foreground">Two Room Holiday Apartment</p>
+            <p class="mt-1 text-[12px] text-foreground/60"><span class="num">€99</span>/night · pick dates</p>
+          </a>
+          <a href="checkout.html?apt=D2" class="group block">
+            <div class="frame relative overflow-hidden rounded-[6px]">
+              <img src="images/d2-bedroom.jpg" alt="1 Bedroom Holiday Apartment" class="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
+              <span class="absolute left-2.5 top-2.5 bg-background/95 px-2 py-1 font-heading text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground">D2</span>
+            </div>
+            <p class="mt-2.5 font-heading text-[14px] font-bold leading-tight text-foreground">1 Bedroom Holiday Apartment</p>
+            <p class="mt-1 text-[12px] text-foreground/60"><span class="num">€95</span>/night · pick dates</p>
+          </a>
+          <a href="checkout.html?apt=WI" class="group block">
+            <div class="frame relative overflow-hidden rounded-[6px]">
+              <img src="images/wi-studio.jpg" alt="Studio Holiday Apartment" class="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
+              <span class="absolute left-2.5 top-2.5 bg-background/95 px-2 py-1 font-heading text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground">WI</span>
+            </div>
+            <p class="mt-2.5 font-heading text-[14px] font-bold leading-tight text-foreground">Studio Holiday Apartment</p>
+            <p class="mt-1 text-[12px] text-foreground/60"><span class="num">€92</span>/night · pick dates</p>
+          </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="mt-0 border-t border-border bg-foreground text-background">
+  <div class="container-x py-14">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <p class="font-heading text-[26px] font-extrabold uppercase leading-none tracking-[-0.03em] sm:text-[34px]">Stay-in-Berlin</p>
+        <p class="mt-4 max-w-sm text-[15px] leading-relaxed text-background/65">Ten independent holiday apartments in Prenzlauer Berg, Friedrichshain and Pankow. Owner-run since 2010, bookable directly.</p>
+        <p class="mt-5 text-[14px] text-background/70"><a class="hover:text-accent" href="mailto:hello@staybearlin.com">hello@staybearlin.com</a></p>
+      </div>
+      <div class="lg:col-span-2">
+        <p class="font-heading text-[10px] font-semibold uppercase tracking-[0.24em] text-background/45">Explore</p>
+        <ul class="mt-4 space-y-2.5 text-[15px]">
+          <li><a class="text-background/75 transition-colors hover:text-accent" href="index.html#apartments">Apartments</a></li>
+          <li><a class="text-background/75 transition-colors hover:text-accent" href="index.html#neighbourhoods">Neighbourhoods</a></li>
+          <li><a class="text-background/75 transition-colors hover:text-accent" href="contact.html">Book direct</a></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-2">
+        <p class="font-heading text-[10px] font-semibold uppercase tracking-[0.24em] text-background/45">Neighbourhood guides</p>
+        <ul class="mt-4 space-y-2.5 text-[15px]">
+          <li><a class="text-background/75 transition-colors hover:text-accent" href="guide-prenzlauer-berg.html">Prenzlauer Berg</a></li>
+          <li><a class="text-background/75 transition-colors hover:text-accent" href="guide-friedrichshain.html">Friedrichshain</a></li>
+          <li><a class="text-background/75 transition-colors hover:text-accent" href="guide-pankow.html">Pankow</a></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-1.5">
+        <p class="font-heading text-[10px] font-semibold uppercase tracking-[0.24em] text-background/45">Contact</p>
+        <ul class="mt-4 space-y-2.5 text-[15px]">
+          <li><a class="text-background/75 transition-colors hover:text-accent" href="contact.html">Contact &amp; questions</a></li>
+          <li><a class="text-background/75 transition-colors hover:text-accent" href="contact.html">Send a booking enquiry</a></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-1.5">
+        <p class="font-heading text-[10px] font-semibold uppercase tracking-[0.24em] text-background/45">Legal</p>
+        <ul class="mt-4 space-y-2.5 text-[15px]">
+          <li><a class="text-background/75 transition-colors hover:text-accent" href="privacy.html">Privacy policy</a></li>
+          <li><a class="text-background/75 transition-colors hover:text-accent" href="impressum.html">Imprint</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-12 flex flex-col gap-3 border-t border-background/15 pt-6 text-[12px] text-background/45 sm:flex-row sm:items-center sm:justify-between">
+      <p>Private pitch preview · <span class="num text-background/60">v1.6</span> · internal concept, not the live site</p>
+      <p>Enquiries are requests, not confirmed reservations. Rates shown are indicative demonstration figures.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
