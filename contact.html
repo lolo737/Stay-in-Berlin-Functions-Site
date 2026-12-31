@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact &amp; book direct — Stay in Berlin</title>
+<link rel="stylesheet" href="css/fonts.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          background: 'hsl(var(--background) / <alpha-value>)',
+          foreground: 'hsl(var(--foreground) / <alpha-value>)',
+          card: 'hsl(var(--card) / <alpha-value>)',
+          muted: 'hsl(var(--muted) / <alpha-value>)',
+          'muted-foreground': 'hsl(var(--muted-foreground) / <alpha-value>)',
+          accent: 'hsl(var(--accent) / <alpha-value>)',
+          'accent-foreground': 'hsl(var(--accent-foreground) / <alpha-value>)',
+          terracotta: 'hsl(var(--terracotta) / <alpha-value>)',
+          border: 'hsl(var(--border) / <alpha-value>)',
+        },
+        fontFamily: {
+          heading: ['"Bricolage Grotesque"', 'sans-serif'],
+          sans: ['"Instrument Sans"', 'sans-serif'],
+          serif: ['"Instrument Serif"', 'serif'],
+        },
+      },
+    },
+  };
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-background">
+
+<header class="sticky top-0 z-50 border-b border-border bg-background/92 backdrop-blur-md">
+  <div class="container-x flex h-[70px] items-center justify-between gap-6">
+    <a class="flex items-baseline gap-2.5" href="index.html">
+      <span class="font-heading text-[17px] font-extrabold uppercase leading-none tracking-[-0.02em] sm:text-[19px]">Stay-in-Berlin</span>
+      <span class="hidden text-[9px] font-medium uppercase leading-none tracking-[0.24em] text-muted-foreground md:block">Holiday apartments</span>
+    </a>
+    <nav class="hidden items-center gap-7 lg:flex">
+      <a class="font-heading text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors text-foreground/60 hover:text-foreground" href="index.html#apartments">Apartments</a>
+      <a class="font-heading text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors text-foreground/60 hover:text-foreground" href="index.html#neighbourhoods">Neighbourhoods</a>
+      <a class="font-heading text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors text-foreground" href="contact.html">Contact</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a class="btn-ink hidden px-5 py-3 sm:inline-flex" href="contact.html">Book now</a>
+      <button type="button" onclick="document.getElementById('mobile-nav').classList.toggle('open')" class="flex h-10 w-10 items-center justify-center border border-border lg:hidden" aria-label="Open menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-nav" class="flex-col gap-1 border-t border-border bg-background px-5 py-4 lg:hidden">
+    <a class="py-2 font-heading text-[12px] font-semibold uppercase tracking-[0.18em]" href="index.html#apartments">Apartments</a>
+    <a class="py-2 font-heading text-[12px] font-semibold uppercase tracking-[0.18em]" href="index.html#neighbourhoods">Neighbourhoods</a>
+    <a class="py-2 font-heading text-[12px] font-semibold uppercase tracking-[0.18em]" href="contact.html">Contact</a>
+    <a class="btn-ink mt-2 justify-center px-5 py-3" href="contact.html">Book now</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- contact -->
+  <section id="contact" class="bg-accent text-accent-foreground">
+    <div class="container-x grid-12 gap-y-8 pb-16 pt-16 sm:pb-20 sm:pt-20">
+      <div class="lg:col-span-8">
+        <p class="font-heading text-[10px] font-semibold uppercase tracking-[0.26em] text-foreground/55">Book direct</p>
+        <h1 class="mt-4 font-heading text-[clamp(2rem,5.6vw,4.4rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.045em]">No platform<br>fees. Just us.</h1>
+      </div>
+
+      <!-- apartment carousel -->
+      <div class="lg:col-span-12">
+        <div class="flex items-center justify-between gap-4">
+          <p class="max-w-sm text-[13px] leading-relaxed text-foreground/60">All ten apartments, each with its own front door. Swipe through, then pick your dates for the one you want.</p>
+          <div class="flex shrink-0 gap-2">
+            <button type="button" id="apt-carousel-prev" aria-label="Previous apartment" class="flex h-9 w-9 items-center justify-center rounded-full border border-foreground/25 text-foreground/70 transition-colors hover:border-foreground hover:text-foreground">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+            </button>
+            <button type="button" id="apt-carousel-next" aria-label="Next apartment" class="flex h-9 w-9 items-center justify-center rounded-full border border-foreground/25 text-foreground/70 transition-colors hover:border-foreground hover:text-foreground">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="apt-carousel" class="mt-5 flex gap-4 overflow-x-auto pb-4" style="scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;">
+
+          <a href="checkout.html?apt=GG" data-apt="GG" class="group block w-[220px] shrink-0 sm:w-[240px]" style="scroll-snap-align: start;">
+            <div class="frame relative overflow-hidden rounded-[6px]">
+              <img src="images/gg-studio.jpg" alt="Garden Studio Holiday Apartment" class="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
+              <span class="absolute left-2.5 top-2.5 bg-background/95 px-2 py-1 font-heading text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground">GG</span>
+            </div>
+            <p class="mt-2.5 font-heading text-[14px] font-bold leading-tight text-foreground">Garden Studio Holiday Apartment</p>
+            <p class="mt-1 text-[12px] text-foreground/60">Prenzlauer Berg · <span class="num">€89</span>/night</p>
+          </a>
+
+          <a href="checkout.html?apt=GS" data-apt="GS" class="group block w-[220px] shrink-0 sm:w-[240px]" style="scroll-snap-align: start;">
+            <div class="frame relative overflow-hidden rounded-[6px]">
+              <img src="images/gs-studio.jpg" alt="Studio Holiday Apartment, Grellstraße" class="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
+              <span class="absolute left-2.5 top-2.5 bg-background/95 px-2 py-1 font-heading text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground">GS</span>
+            </div>
+            <p class="mt-2.5 font-heading text-[14px] font-bold leading-tight text-foreground">Studio Holiday Apartment</p>
+            <p class="mt-1 text-[12px] text-foreground/60">Prenzlauer Berg · <span class="num">€85</span>/night</p>
+          </a>
+
+          <a href="checkout.html?apt=G3" data-apt="G3" class="group block w-[220px] shrink-0 sm:w-[240px]" style="scroll-snap-align: start;">
+            <div class="frame relative overflow-hidden rounded-[6px]">
+              <img src="images/g3-kitchen.jpg" alt="Studio Holiday Apartment, Grellstraße G3" class="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
+              <span class="absolute left-2.5 top-2.5 bg-background/95 px-2 py-1 font-heading text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground">G3</span>
+            </div>
+            <p class="mt-2.5 font-heading text-[14px] font-bold leading-tight text-foreground">Studio Holiday Apartment</p>
+            <p class="mt-1 text-[12px] text-foreground/60">Prenzlauer Berg · <span class="num">€79</span>/night</p>
+          </a>
+
+          <a href="checkout.html?apt=G4" data-apt="G4" class="group block w-[220px] shrink-0 sm:w-[240px]" style="scroll-snap-align: start;">
+            <div class="frame relative overflow-hidden rounded-[6px]">
+              <img src="images/g4-apartment.jpg" alt="2 Bedroom Garden Holiday Apartment" class="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
+              <span class="absolute left-2.5 top-2.5 bg-background/95 px-2 py-1 font-heading text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground">G4</span>
+            </div>
+            <p class="mt-2.5 font-heading text-[14px] font-bold leading-tight text-foreground">2 Bedroom Garden Holiday Apartment</p>
+            <p class="mt-1 text-[12px] text-foreground/60">Prenzlauer Berg · <span class="num">€139</span>/night</p>
+          </a>
+
+          <a href="checkout.html?apt=D1" data-apt="D1" class="group block w-[220px] shrink-0 sm:w-[240px]" style="scroll-snap-align: start;">
+            <div class="frame relative overflow-hidden rounded-[6px]">
+              <img src="images/d1-bedroom.jpg" alt="Two Room Holiday Apartment, Dunckerstraße D1" class="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
+              <span class="absolute left-2.5 top-2.5 bg-background/95 px-2 py-1 font-heading text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground">D1</span>
+            </div>
+            <p class="mt-2.5 font-heading text-[14px] font-bold leading-tight text-foreground">Two Room Holiday Apartment</p>
+            <p class="mt-1 text-[12px] text-foreground/60">Prenzlauer Berg · <span class="num">€99</span>/night</p>
+          </a>
+
+          <a href="checkout.html?apt=D2" data-apt="D2" class="group block w-[220px] shrink-0 sm:w-[240px]" style="scroll-snap-align: start;">
+            <div class="frame relative overflow-hidden rounded-[6px]">
+              <img src="images/d2-bedroom.jpg" alt="1 Bedroom Holiday Apartment, Dunckerstraße D2" class="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
+              <span class="absolute left-2.5 top-2.5 bg-background/95 px-2 py-1 font-heading text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground">D2</span>
+            </div>
+            <p class="mt-2.5 font-heading text-[14px] font-bold leading-tight text-foreground">1 Bedroom Holiday Apartment</p>
+            <p class="mt-1 text-[12px] text-foreground/60">Prenzlauer Berg · <span class="num">€95</span>/night</p>
+          </a>
+
+          <a href="checkout.html?apt=WI" data-apt="WI" class="group block w-[220px] shrink-0 sm:w-[240px]" style="scroll-snap-align: start;">
+            <div class="frame relative overflow-hidden rounded-[6px]">
+              <img src="images/wi-studio.jpg" alt="Wichertstraße studio" class="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
+              <span class="absolute left-2.5 top-2.5 bg-background/95 px-2 py-1 font-heading text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground">WI</span>
+            </div>
+            <p class="mt-2.5 font-heading text-[14px] font-bold leading-tight text-foreground">Studio Holiday Apartment</p>
+            <p class="mt-1 text-[12px] text-foreground/60">Prenzlauer Berg · <span class="num">€92</span>/night</p>
+          </a>
+
+          <a href="checkout.html?apt=S1" data-apt="S1" class="group block w-[220px] shrink-0 sm:w-[240px]" style="scroll-snap-align: start;">
+            <div class="frame relative overflow-hidden rounded-[6px]">
+              <img src="images/s1-studio.jpg" alt="Studio Holiday Apartment, Strassmannstraße S1" class="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
+              <span class="absolute left-2.5 top-2.5 bg-background/95 px-2 py-1 font-heading text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground">S1</span>
+            </div>
+            <p class="mt-2.5 font-heading text-[14px] font-bold leading-tight text-foreground">Studio Holiday Apartment</p>
+            <p class="mt-1 text-[12px] text-foreground/60">Friedrichshain · <span class="num">€89</span>/night</p>
+          </a>
+
+          <a href="checkout.html?apt=S2" data-apt="S2" class="group block w-[220px] shrink-0 sm:w-[240px]" style="scroll-snap-align: start;">
+            <div class="frame relative overflow-hidden rounded-[6px]">
+              <img src="images/s2-apartment.jpg" alt="Two Bedroom Holiday Apartment" class="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
+              <span class="absolute left-2.5 top-2.5 bg-background/95 px-2 py-1 font-heading text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground">S2</span>
+            </div>
+            <p class="mt-2.5 font-heading text-[14px] font-bold leading-tight text-foreground">Two Bedroom Holiday Apartment</p>
+            <p class="mt-1 text-[12px] text-foreground/60">Friedrichshain · <span class="num">€129</span>/night</p>
+          </a>
+
+          <a href="checkout.html?apt=SO" data-apt="SO" class="group block w-[220px] shrink-0 sm:w-[240px]" style="scroll-snap-align: start;">
+            <div class="frame relative overflow-hidden rounded-[6px]">
+              <img src="images/so-livingroom.jpg" alt="Holiday Apartment, Pankow SO" class="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
+              <span class="absolute left-2.5 top-2.5 bg-background/95 px-2 py-1 font-heading text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground">SO</span>
+            </div>
+            <p class="mt-2.5 font-heading text-[14px] font-bold leading-tight text-foreground">Holiday Apartment</p>
+            <p class="mt-1 text-[12px] text-foreground/60">Pankow · <span class="num">€99</span>/night</p>
+          </a>
+
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 lg:pb-2">
+        <p class="max-w-sm text-[14.5px] leading-relaxed text-foreground/75">Send an enquiry with your dates and we will reply with availability, the exact rate and the door code details. Nothing is charged online.</p>
+
+        <form name="enquiry" method="POST" data-netlify="true" netlify-honeypot="company" class="mt-6 max-w-sm" id="enquiry-form">
+          <input type="hidden" name="form-name" value="enquiry">
+          <p class="hidden"><label>Company <input name="company"></label></p>
+          <div class="grid grid-cols-1 gap-3">
+            <input required name="name" placeholder="Name" class="date-field px-3 py-2.5 font-heading text-[14px]">
+            <input required type="email" name="email" placeholder="Email" class="date-field px-3 py-2.5 font-heading text-[14px]">
+            <input name="dates" placeholder="Dates (e.g. 12–16 March)" class="date-field px-3 py-2.5 font-heading text-[14px]">
+            <textarea name="message" rows="3" placeholder="Anything else we should know?" class="date-field px-3 py-2.5 font-heading text-[14px]"></textarea>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <button type="submit" class="btn-ink">Send an enquiry</button>
+            <a class="btn border border-foreground/30 px-6 py-3.5 hover:border-foreground" href="mailto:hello@staybearlin.com?subject=Question">Ask a question</a>
+          </div>
+          <p class="mt-3 hidden text-[13px] text-foreground/70" id="enquiry-sent">Thanks — we will reply by email with availability and the rate.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="mt-0 border-t border-border bg-foreground text-background">
+  <div class="container-x py-14">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <p class="font-heading text-[26px] font-extrabold uppercase leading-none tracking-[-0.03em] sm:text-[34px]">Stay-in-Berlin</p>
+        <p class="mt-4 max-w-sm text-[15px] leading-relaxed text-background/65">Ten independent holiday apartments in Prenzlauer Berg, Friedrichshain and Pankow. Owner-run since 2010, bookable directly.</p>
+      </div>
+      <div class="lg:col-span-2">
+        <p class="font-heading text-[10px] font-semibold uppercase tracking-[0.24em] text-background/45">Explore</p>
+        <ul class="mt-4 space-y-2.5 text-[15px]">
+          <li><a class="text-background/75 transition-colors hover:text-accent" href="index.html#apartments">Apartments</a></li>
+          <li><a class="text-background/75 transition-colors hover:text-accent" href="index.html#neighbourhoods">Neighbourhoods</a></li>
+          <li><a class="text-background/75 transition-colors hover:text-accent" href="contact.html">Book direct</a></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-2">
+        <p class="font-heading text-[10px] font-semibold uppercase tracking-[0.24em] text-background/45">Where</p>
+        <ul class="mt-4 space-y-2.5 text-[15px]">
+          <li><a class="text-background/75 transition-colors hover:text-accent" href="index.html#neighbourhoods">Prenzlauer Berg</a></li>
+          <li><a class="text-background/75 transition-colors hover:text-accent" href="index.html#neighbourhoods">Friedrichshain</a></li>
+          <li><a class="text-background/75 transition-colors hover:text-accent" href="index.html#neighbourhoods">Pankow</a></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-1.5">
+        <p class="font-heading text-[10px] font-semibold uppercase tracking-[0.24em] text-background/45">Practical</p>
+        <ul class="mt-4 space-y-2.5 text-[15px]">
+          <li><a class="text-background/75 transition-colors hover:text-accent" href="contact.html">Contact &amp; questions</a></li>
+          <li><a class="text-background/75 transition-colors hover:text-accent" href="contact.html">Send a booking enquiry</a></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-1.5">
+        <p class="font-heading text-[10px] font-semibold uppercase tracking-[0.24em] text-background/45">Legal</p>
+        <ul class="mt-4 space-y-2.5 text-[15px]">
+          <li><a class="text-background/75 transition-colors hover:text-accent" href="privacy.html">Privacy policy</a></li>
+          <li><a class="text-background/75 transition-colors hover:text-accent" href="impressum.html">Imprint</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-12 flex flex-col gap-3 border-t border-background/15 pt-6 text-[12px] text-background/45 sm:flex-row sm:items-center sm:justify-between">
+      <p>Private pitch preview · <span class="num text-background/60">v1.5</span> · internal concept, not the live site</p>
+      <p>Enquiries are requests, not confirmed reservations. Rates shown are indicative demonstration figures.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+var aptCarousel = document.getElementById('apt-carousel');
+if (aptCarousel) {
+  var scrollByCard = function(dir){
+    var card = aptCarousel.querySelector('a');
+    var step = card ? (card.getBoundingClientRect().width + 16) : 240; // card width + gap-4
+    aptCarousel.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
+  var prevBtn = document.getElementById('apt-carousel-prev');
+  var nextBtn = document.getElementById('apt-carousel-next');
+  if (prevBtn) prevBtn.addEventListener('click', function(){ scrollByCard(-1); });
+  if (nextBtn) nextBtn.addEventListener('click', function(){ scrollByCard(1); });
+}
+
+var enquiryForm = document.getElementById('enquiry-form');
+if (enquiryForm) {
+  enquiryForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var data = new FormData(enquiryForm);
+    var mailFallback = function(){
+      window.location.href = 'mailto:hello@staybearlin.com?subject=Booking%20enquiry&body=' + encodeURIComponent(
+        'Name: ' + (data.get('name')||'') + '\nEmail: ' + (data.get('email')||'') +
+        '\nDates: ' + (data.get('dates')||'') + '\n' + (data.get('message')||''));
+    };
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(data).toString() })
+      .then(function(res){
+        if (res.ok) {
+          enquiryForm.reset();
+          document.getElementById('enquiry-sent').classList.remove('hidden');
+        } else {
+          mailFallback();
+        }
+      })
+      .catch(mailFallback);
+  });
+}
+</script>
+
+</body>
+</html>
