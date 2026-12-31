@@ -162,16 +162,15 @@ var datesError = document.getElementById('dates-error');
 var payButton = document.getElementById('pay-button');
 var apartmentCode = params.get('apt');
 
-// Only prefill if the link itself carried real dates (e.g.
-// index.html?...&checkin=2026-12-24&checkout=2026-12-27) — a guest has to
-// actively pick their own dates otherwise. Starting both fields blank is
-// what keeps Pay locked until they do; a default stay here would let
-// someone pay without ever choosing when they're actually staying.
-var prefillCheckin = params.get('checkin') || '';
-var prefillCheckout = params.get('checkout') || '';
+// Prefill dates straight from the query string if the link carried them
+// (e.g. index.html?...&checkin=2026-12-24&checkout=2026-12-27), else default
+// to a 1-night stay starting today, which is this page's usual starting
+// point — the guest can still change either field before paying.
+var prefillCheckin = params.get('checkin') || today;
+var prefillCheckout = params.get('checkout') || addDays(prefillCheckin, 1);
 checkinInput.min = today;
 checkinInput.value = prefillCheckin;
-checkoutInput.min = prefillCheckin ? addDays(prefillCheckin, 1) : today;
+checkoutInput.min = addDays(prefillCheckin, 1);
 checkoutInput.value = prefillCheckout;
 
 function recalc(){
