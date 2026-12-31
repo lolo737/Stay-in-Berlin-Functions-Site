@@ -7,9 +7,12 @@
 //   ADMIN_PASSWORD_ALAN         -> Alan's admin password — Alan signs in with
 //                                  BOTH his email and this password, not the
 //                                  password alone
-// Until the first two are set, this function always answers 501 so
-// admin.html falls back to its own built-in check and nothing breaks. Note:
-// this file was written for a Netlify Function, but the same handler shape
+// Each login's real check switches on independently, the moment its own
+// variable(s) are set — Hunky-dory and Airbnb need their one variable each;
+// Alan needs both of his together. Whichever of the three isn't configured
+// yet keeps answering 501 for that attempt, so admin.html falls back to its
+// own built-in demo check for exactly that login and nothing else breaks.
+// This file was written for a Netlify Function, but the same handler shape
 // works unchanged if this ever moves behind a different serverless host —
 // only the deploy config around it would need to change, nothing in here.
 exports.handler = async function (event) {
@@ -19,10 +22,6 @@ exports.handler = async function (event) {
 
   const hunkyDory = process.env.ADMIN_PASSWORD_HUNKY_DORY;
   const airbnb = process.env.ADMIN_PASSWORD_AIRBNB;
-  if (!hunkyDory || !airbnb) {
-    return { statusCode: 501, body: JSON.stringify({ error: 'not configured' }) };
-  }
-
   const alanEmail = (process.env.ADMIN_EMAIL_ALAN || '').trim().toLowerCase();
   const alanPassword = process.env.ADMIN_PASSWORD_ALAN;
 
@@ -36,14 +35,30 @@ exports.handler = async function (event) {
     return { statusCode: 400, body: JSON.stringify({ error: 'bad request' }) };
   }
 
+  // An email means this is Alan's shape of login. Judge it only once BOTH
+  // of his variables are set — otherwise fall back (501), never a hard 401,
+  // so he isn't locked out just because Hunky-dory/Airbnb got configured
+  // first.
+  if (email) {
+    if (!alanEmail || !alanPassword) {
+      return { statusCode: 501, body: JSON.stringify({ error: 'not configured' }) };
+    }
+    if (email === alanEmail && password === alanPassword) {
+      return { statusCode: 200, body: JSON.stringify({ name: 'Alan (admin)', role: 'admin' }) };
+    }
+    return { statusCode: 401, body: JSON.stringify({ error: 'no match' }) };
+  }
+
+  // No email: a Hunky-dory or Airbnb attempt (password only), each gated by
+  // its own single variable.
+  if (!hunkyDory || !airbnb) {
+    return { statusCode: 501, body: JSON.stringify({ error: 'not configured' }) };
+  }
   if (password === hunkyDory) {
     return { statusCode: 200, body: JSON.stringify({ name: 'Hunky-dory admin', role: 'admin' }) };
   }
   if (password === airbnb) {
     return { statusCode: 200, body: JSON.stringify({ name: 'Airbnb admin', role: 'viewer' }) };
-  }
-  if (alanEmail && alanPassword && email === alanEmail && password === alanPassword) {
-    return { statusCode: 200, body: JSON.stringify({ name: 'Alan (admin)', role: 'admin' }) };
   }
   return { statusCode: 401, body: JSON.stringify({ error: 'no match' }) };
 };
