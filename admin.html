@@ -48,7 +48,7 @@
       <div class="crt-flicker" aria-hidden="true"></div>
       <p class="crt-line">ADMIN TERMINAL — STAY-IN-BERLIN</p>
       <p class="crt-line crt-dim">&gt; enter password to authenticate</p>
-      <p class="crt-line crt-dim crt-small">&gt; hunky-dory admin: full dashboard, direct-payment figures<br>&gt; airbnb admin: airbnb-side view only<br>&gt; plain shared password in this page's own code — not a real account system</p>
+      <p class="crt-line crt-dim crt-small">&gt; hunky-dory admin: full dashboard, direct-payment figures<br>&gt; airbnb admin: airbnb-side view only<br>&gt; checks a real server-side password once deployed on netlify — otherwise falls back to a plain password in this page's own code, not a real account system</p>
       <form id="login-form" class="crt-form mt-5" onsubmit="return false;">
         <p class="crt-line"><span class="crt-prompt">password:</span></p>
         <input id="password-input" type="password" autocomplete="off" class="crt-input" placeholder="" autofocus>
@@ -186,8 +186,7 @@ const CREDENTIALS = {
 let actor = null; // { name, role }
 let db = null;
 
-function setActorFromPassword(pw){
-  const match = CREDENTIALS[pw];
+function signIn(match){
   const err = document.getElementById('login-error');
   if (!match){ err.classList.remove('hidden'); return; }
   err.classList.add('hidden');
@@ -195,6 +194,26 @@ function setActorFromPassword(pw){
   sessionStorage.setItem('stay_actor_name', match.name);
   sessionStorage.setItem('stay_actor_role', match.role);
   enterDash();
+}
+
+async function setActorFromPassword(pw){
+  // Real check first: a Netlify Function reading the passwords from Netlify's
+  // own environment variables, never from this page's code. It answers 501
+  // until those variables are set, and the fetch itself fails outright
+  // anywhere that isn't a Netlify deploy (the Claude preview, a plain static
+  // host) — either way we fall straight back to the built-in check below, so
+  // this keeps working today and gets more real the moment Netlify is live.
+  try {
+    const res = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: pw }),
+    });
+    if (res.status === 200) { signIn(await res.json()); return; }
+    if (res.status === 401) { signIn(null); return; }
+    // 501 (not configured yet) or anything else unexpected: fall through.
+  } catch (e) { /* not reachable here — fall through */ }
+  signIn(CREDENTIALS[pw]);
 }
 
 function enterDash(){

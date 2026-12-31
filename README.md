@@ -16,14 +16,29 @@ demonstrating a direct-booking model that skips Airbnb's commission.
   - **Hunky-dory admin** — full view: all bookings, Stripe/Airbnb totals,
     add-booking form, the Berlin/Bearlin hero toggle.
   - **Airbnb admin** — Airbnb bookings and totals only.
-  The password check is a plain string in the page's own code — fine
-  for a private pitch, not real security. See `netlify/functions/` below
-  for the real fix.
+  The password check tries `login.js` (below) first; until its two
+  environment variables are set it falls back to a plain string in the
+  page's own code — fine for a private pitch, not real security.
 - `netlify/functions/` + `netlify.toml` — Netlify Functions backend
-  scaffold: `bookings.js` (Netlify Blobs-backed bookings API, meant to
-  replace `admin.html`'s Claude-only storage) and `stripe-webhook.js`
-  (inert stub until `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` are
-  set as Netlify environment variables — never committed here).
+  scaffold:
+  - `login.js` — checks the submitted password against two Netlify
+    environment variables (`ADMIN_PASSWORD_HUNKY_DORY`,
+    `ADMIN_PASSWORD_AIRBNB`) instead of a string in the page's code.
+    Set these in Netlify's dashboard (Site settings -> Environment
+    variables) — never commit them. Until both are set, this answers
+    501 and `admin.html` quietly falls back to its built-in check.
+  - `bookings.js` — Netlify Blobs-backed bookings API, meant to
+    replace `admin.html`'s Claude-only storage.
+  - `stripe-webhook.js` — inert stub until `STRIPE_SECRET_KEY` /
+    `STRIPE_WEBHOOK_SECRET` are set, same way.
+
+### Email
+The enquiry form (`index.html`) posts via Netlify Forms; where it
+notifies is set in Netlify's dashboard (Site settings -> Forms ->
+Notifications), not in code. If/when a custom domain and mailboxes
+exist for this (e.g. `alan@…` and `kasia@…`, with a catch-all
+forwarding anything else to both), point the notification there —
+nothing here assumes a domain yet, since none is registered.
 
 ## Deploying
 Drag-and-drop this repo's contents onto Netlify, or connect this repo
