@@ -48,12 +48,14 @@
       <div class="crt-flicker" aria-hidden="true"></div>
       <p class="crt-line">ADMIN TERMINAL — STAY-IN-BERLIN</p>
       <p class="crt-line crt-dim">&gt; enter password to authenticate</p>
-      <p class="crt-line crt-dim crt-small">&gt; hunky-dory admin: full dashboard, direct-payment figures<br>&gt; airbnb admin: airbnb-side view only<br>&gt; checks a real server-side password once deployed on netlify — otherwise falls back to a plain password in this page's own code, not a real account system</p>
+      <p class="crt-line crt-dim crt-small">&gt; hunky-dory admin: full dashboard, direct-payment figures<br>&gt; airbnb admin: airbnb-side view only<br>&gt; alan admin: full dashboard — sign in with email + password<br>&gt; checks a real server-side password once deployed with a backend — otherwise falls back to a plain check in this page's own code, not a real account system</p>
       <form id="login-form" class="crt-form mt-5" onsubmit="return false;">
-        <p class="crt-line"><span class="crt-prompt">password:</span></p>
+        <p class="crt-line"><span class="crt-prompt">email (leave blank unless you're Alan):</span></p>
+        <input id="email-input" type="email" autocomplete="off" class="crt-input" placeholder="">
+        <p class="crt-line mt-3"><span class="crt-prompt">password:</span></p>
         <input id="password-input" type="password" autocomplete="off" class="crt-input" placeholder="" autofocus>
         <button type="submit" id="login-btn" class="crt-button mt-4">[ sign in ]</button>
-        <p id="login-error" class="crt-line crt-error mt-3 hidden">&gt; access denied — that password doesn't match either account</p>
+        <p id="login-error" class="crt-line crt-error mt-3 hidden">&gt; access denied — that doesn't match any account</p>
       </form>
     </div>
   </div>
@@ -200,9 +202,13 @@
 // outside Netlify). Never put the real passwords here — this file is public.
 const CREDENTIALS = {
   "demo-hunky-dory": { name: 'Hunky-dory admin', role: 'admin' },
-  "demo-alan": { name: 'Alan (admin)', role: 'admin' },
   "demo-airbnb": { name: 'Airbnb admin', role: 'viewer' },
 };
+// Alan signs in with an email AND a password, not a password alone — set his
+// real pair as ADMIN_EMAIL_ALAN / ADMIN_PASSWORD_ALAN in Netlify's (or
+// whichever host's) environment variables, never here. This is only the
+// client-side fallback demo pair, safe to sit in a public repo.
+const ALAN_LOGIN = { email: 'alan@demo.stay-in-berlin', password: 'demo-alan', name: 'Alan (admin)', role: 'admin' };
 
 let actor = null; // { name, role }
 let db = null;
@@ -217,23 +223,31 @@ function signIn(match){
   enterDash();
 }
 
-async function setActorFromPassword(pw){
-  // Real check first: a Netlify Function reading the passwords from Netlify's
-  // own environment variables, never from this page's code. It answers 501
-  // until those variables are set, and the fetch itself fails outright
-  // anywhere that isn't a Netlify deploy (the Claude preview, a plain static
-  // host) — either way we fall straight back to the built-in check below, so
-  // this keeps working today and gets more real the moment Netlify is live.
+async function setActorFromPassword(email, pw){
+  // Real check first: a server-side function reading the passwords from that
+  // host's own environment variables, never from this page's code. It
+  // answers 501 until those variables are set, and the fetch itself fails
+  // outright anywhere that isn't deployed with that backend (the Claude
+  // preview, a plain static host) — either way we fall straight back to the
+  // built-in check below, so this keeps working today and gets more real the
+  // moment a real backend is live.
   try {
     const res = await fetch('/api/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ password: pw }),
+      body: JSON.stringify({ email, password: pw }),
     });
     if (res.status === 200) { signIn(await res.json()); return; }
     if (res.status === 401) { signIn(null); return; }
     // 501 (not configured yet) or anything else unexpected: fall through.
   } catch (e) { /* not reachable here — fall through */ }
+
+  if (email) {
+    // Only Alan signs in with an email — match it and the password together.
+    const emailMatches = email.trim().toLowerCase() === ALAN_LOGIN.email.toLowerCase();
+    signIn(emailMatches && pw === ALAN_LOGIN.password ? ALAN_LOGIN : null);
+    return;
+  }
   signIn(CREDENTIALS[pw]);
 }
 
@@ -271,11 +285,12 @@ function switchActor(){
   actor = null;
   document.getElementById('dash').classList.add('hidden');
   document.getElementById('who-gate').classList.remove('hidden');
+  document.getElementById('email-input').value = '';
   document.getElementById('password-input').value = '';
 }
 
 document.getElementById('login-form').addEventListener('submit', () => {
-  setActorFromPassword(document.getElementById('password-input').value.trim());
+  setActorFromPassword(document.getElementById('email-input').value.trim(), document.getElementById('password-input').value.trim());
 });
 
 async function loadFlipSetting(){
