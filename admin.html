@@ -192,9 +192,15 @@
 // Simple shared passwords — plain text, visible in page source. Not real
 // account security, just a casual-visitor gate. Change these two lines any
 // time to change the passwords.
+// IMPORTANT — these are placeholder demo passwords only, safe to sit in a
+// public repo. The real passwords live in Netlify's environment variables
+// (ADMIN_PASSWORD_HUNKY_DORY / ADMIN_PASSWORD_AIRBNB, see login.js) and are
+// checked server-side first; this client-side list is only the fallback used
+// when the Netlify Function isn't reachable (e.g. previewing this file
+// outside Netlify). Never put the real passwords here — this file is public.
 const CREDENTIALS = {
-  ":o3b#3k!tH~&#hZwF": { name: 'Hunky-dory admin', role: 'admin' },
-  "88Lisbon99!!": { name: 'Airbnb admin', role: 'viewer' },
+  "demo-hunky-dory": { name: 'Hunky-dory admin', role: 'admin' },
+  "demo-airbnb": { name: 'Airbnb admin', role: 'viewer' },
 };
 
 let actor = null; // { name, role }
