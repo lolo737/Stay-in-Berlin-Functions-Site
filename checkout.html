@@ -58,8 +58,20 @@
         <img id="apt-image" src="images/gg-studio.jpg" alt="" class="aspect-[4/3] w-full object-cover">
         <div id="apt-image-placeholder" class="hidden aspect-[4/3] w-full items-center justify-center border border-dashed border-border bg-muted/60 text-[10px] uppercase tracking-[0.14em] text-muted-foreground/60">Photo to come</div>
       </div>
+      <div class="mt-5 grid grid-cols-2 gap-4 border-t border-border pt-5">
+        <div>
+          <span class="field-label">Check-in</span>
+          <input id="checkin-input" type="date" class="date-field mt-2 px-3 font-heading text-[14px]">
+        </div>
+        <div>
+          <span class="field-label">Check-out</span>
+          <input id="checkout-input" type="date" class="date-field mt-2 px-3 font-heading text-[14px]">
+        </div>
+      </div>
+      <p id="dates-error" class="mt-2 hidden text-[12.5px] font-semibold text-terracotta">Check-out has to be after check-in.</p>
       <dl class="mt-5 space-y-3 border-t border-border pt-5 text-[14px]">
-        <div class="flex justify-between"><dt class="text-foreground/60">Dates</dt><dd class="font-heading">To be confirmed by email</dd></div>
+        <div class="flex justify-between"><dt class="text-foreground/60">Dates</dt><dd id="apt-dates" class="font-heading">Pick your dates above</dd></div>
+        <div class="flex justify-between"><dt class="text-foreground/60">Nights</dt><dd id="apt-nights" class="font-heading">—</dd></div>
         <div class="flex justify-between"><dt class="text-foreground/60">Guests</dt><dd class="font-heading">2</dd></div>
         <div class="flex justify-between border-t border-border pt-3 text-[16px]"><dt class="font-heading font-bold">Total</dt><dd id="apt-price" class="num font-bold text-terracotta">€0</dd></div>
       </dl>
@@ -92,7 +104,7 @@
             <input type="text" inputmode="numeric" autocomplete="off" required placeholder="123" maxlength="4" class="date-field mt-2 px-3 font-heading text-[14px]">
           </div>
         </div>
-        <button type="submit" class="btn-acid w-full justify-center !py-4">Pay <span id="pay-amount">€0</span> (demo)</button>
+        <button type="submit" id="pay-button" disabled class="btn-acid w-full justify-center !py-4 disabled:cursor-not-allowed disabled:opacity-40">Pay <span id="pay-amount">€0</span> (demo)</button>
         <p class="text-center text-[11px] text-muted-foreground">No card details leave this browser tab. This form does not submit anywhere.</p>
       </form>
 
@@ -137,10 +149,69 @@ if (apt.image) {
   placeholderEl.classList.remove('hidden');
   placeholderEl.classList.add('flex');
 }
-document.getElementById('apt-price').textContent = '€' + apt.price;
-document.getElementById('pay-amount').textContent = '€' + apt.price;
+function toISODate(d){ return d.toISOString().slice(0, 10); }
+function addDays(iso, n){
+  var d = new Date(iso + 'T00:00:00');
+  d.setDate(d.getDate() + n);
+  return toISODate(d);
+}
+var today = toISODate(new Date());
+var checkinInput = document.getElementById('checkin-input');
+var checkoutInput = document.getElementById('checkout-input');
+var datesError = document.getElementById('dates-error');
+var payButton = document.getElementById('pay-button');
+var apartmentCode = params.get('apt');
+
+// Prefill dates straight from the query string if the link carried them
+// (e.g. index.html?...&checkin=2026-12-24&checkout=2026-12-27), else default
+// to a 3-night stay starting today, which is this page's usual starting point.
+var prefillCheckin = params.get('checkin') || today;
+var prefillCheckout = params.get('checkout') || addDays(prefillCheckin, 3);
+checkinInput.min = today;
+checkinInput.value = prefillCheckin;
+checkoutInput.min = addDays(prefillCheckin, 1);
+checkoutInput.value = prefillCheckout;
+
+function recalc(){
+  var checkin = checkinInput.value;
+  var checkout = checkoutInput.value;
+  // Check-out can never be on or before check-in — this is the one rule a
+  // direct-booking calendar has to get right, so the picker itself refuses
+  // to offer an invalid check-out date, and the total/Pay button stay locked
+  // until both dates are actually set and in the right order.
+  checkoutInput.min = checkin ? addDays(checkin, 1) : today;
+  var invalid = !checkin || !checkout || checkout <= checkin;
+  datesError.classList.toggle('hidden', !invalid);
+  payButton.disabled = invalid;
+  if (invalid) {
+    document.getElementById('apt-dates').textContent = 'Pick your dates above';
+    document.getElementById('apt-nights').textContent = '—';
+    document.getElementById('apt-price').textContent = '€0';
+    document.getElementById('pay-amount').textContent = '€0';
+    return;
+  }
+  var nights = Math.round((new Date(checkout + 'T00:00:00') - new Date(checkin + 'T00:00:00')) / 86400000);
+  var opts = { day: 'numeric', month: 'short' };
+  var label = new Date(checkin + 'T00:00:00').toLocaleDateString('en-GB', opts) + ' – ' + new Date(checkout + 'T00:00:00').toLocaleDateString('en-GB', opts);
+  document.getElementById('apt-dates').textContent = label;
+  document.getElementById('apt-nights').textContent = nights + (nights === 1 ? ' night' : ' nights');
+  var total = nights * apt.price;
+  document.getElementById('apt-price').textContent = '€' + total;
+  document.getElementById('pay-amount').textContent = '€' + total;
+}
+checkinInput.addEventListener('change', function(){
+  // Keep check-out at least a day after whatever check-in was just picked,
+  // nudging it forward automatically if the old pair is now invalid.
+  if (checkoutInput.value && checkoutInput.value <= checkinInput.value) {
+    checkoutInput.value = addDays(checkinInput.value, 1);
+  }
+  recalc();
+});
+checkoutInput.addEventListener('change', recalc);
+recalc();
 
 document.getElementById('pay-form').addEventListener('submit', function(){
+  if (payButton.disabled) return;
   document.getElementById('pay-form').classList.add('hidden');
   document.getElementById('pay-success').classList.remove('hidden');
 });
