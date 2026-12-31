@@ -59,6 +59,10 @@ input[type="date"].date-field{display:block;cursor:pointer;}
 input[type="date"].date-field::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer;margin-left:.5rem;}
 input[type="date"].date-field::-webkit-datetime-edit{padding:0;}
 
+/* Carousel apartment photos: a soft shadow underneath so each card reads as
+   lifted off the page rather than flat against it. */
+#apt-carousel .frame{box-shadow:0 14px 22px -10px hsl(var(--foreground) / .35);}
+
 .btn,.btn-acid,.btn-ink,.btn-line{font-family:var(--font-heading);text-transform:uppercase;letter-spacing:.16em;border-radius:2px;justify-content:center;align-items:center;gap:.5rem;font-size:11px;font-weight:600;display:inline-flex;transition:all .3s cubic-bezier(.4,0,.2,1);border-width:0;cursor:pointer;}
 .btn{padding:.875rem 1.5rem;background:transparent;}
 .btn-acid{background-color:hsl(var(--accent));color:hsl(var(--accent-foreground));padding:.875rem 1.5rem;}
