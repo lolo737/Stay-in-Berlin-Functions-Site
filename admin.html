@@ -129,7 +129,8 @@
           <option>GG</option><option>G4</option><option>WI</option><option>S2</option>
         </select>
       </div>
-      <div><span class="field-label">Dates</span><input name="dates" required class="date-field mt-2 px-3 font-heading text-[14px]" placeholder="e.g. 12–15 Mar"></div>
+      <div><span class="field-label">Check-in</span><input type="date" name="checkin" required class="date-field mt-2 px-3 font-heading text-[14px]"></div>
+      <div><span class="field-label">Check-out</span><input type="date" name="checkout" required class="date-field mt-2 px-3 font-heading text-[14px]"></div>
       <div><span class="field-label">Amount</span><input name="amount" required class="date-field mt-2 px-3 font-heading text-[14px]" placeholder="€ total"></div>
       <div><span class="field-label">Source</span>
         <select name="source" class="date-field mt-2 px-3 font-heading text-[14px]">
@@ -142,6 +143,19 @@
       <div class="flex items-end"><button type="submit" class="btn-acid w-full justify-center">Add confirmed booking</button></div>
     </form>
     <p id="form-status" class="mt-2 text-[12px] text-foreground/60"></p>
+
+    <!-- calendar: Hunky-dory admin only for now — Kasia's view is next -->
+    <div id="calendar-panel" class="mt-10 hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <p class="field-label">Availability — blocked nights, all sources</p>
+        <div class="flex items-center gap-3">
+          <button type="button" id="cal-prev" class="btn-line !px-3 !py-1.5 text-[11px]">&lsaquo; Prev week</button>
+          <p id="cal-week-label" class="num text-[12px] text-foreground/70"></p>
+          <button type="button" id="cal-next" class="btn-line !px-3 !py-1.5 text-[11px]">Next week &rsaquo;</button>
+        </div>
+      </div>
+      <div id="calendar" class="mt-4 overflow-x-auto rounded-[var(--radius)] border border-border bg-card p-4"></div>
+    </div>
 
     <!-- table -->
     <div class="mt-10 overflow-x-auto">
@@ -228,6 +242,9 @@ function enterDash(){
   document.getElementById('booking-form').classList.toggle('grid', isAdmin);
   document.getElementById('total-panel').classList.toggle('hidden', !isAdmin);
   document.getElementById('total-panel').classList.toggle('flex', false);
+  // Calendar is Hunky-dory admin only for now — Kasia's Airbnb-coloured view is next.
+  document.getElementById('calendar-panel').classList.toggle('hidden', !isAdmin);
+  document.getElementById('calendar-panel').classList.toggle('hidden', !isAdmin);
 
   if (isAdmin){
     document.getElementById('dash-title').textContent = 'All bookings';
@@ -289,6 +306,91 @@ function parseAmount(s){
   return isNaN(n) ? 0 : n;
 }
 
+const MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function formatDateRange(checkin, checkout){
+  if (!checkin || !checkout) return '';
+  const d1 = new Date(checkin + 'T00:00:00');
+  const d2 = new Date(checkout + 'T00:00:00');
+  if (isNaN(d1) || isNaN(d2)) return '';
+  const sameMonth = d1.getMonth() === d2.getMonth() && d1.getFullYear() === d2.getFullYear();
+  return sameMonth
+    ? `${d1.getDate()}\u2013${d2.getDate()} ${MONTH_NAMES[d1.getMonth()]}`
+    : `${d1.getDate()} ${MONTH_NAMES[d1.getMonth()]} \u2013 ${d2.getDate()} ${MONTH_NAMES[d2.getMonth()]}`;
+}
+
+// Weekly availability calendar — Monday to Sunday, one apartment per row.
+// Alan's (Hunky-dory admin) view only for now: every booked night across every
+// source renders the same way, as a plain "Blocked" block — he already gets the
+// full breakdown with figures in the table below, so this is purely an
+// at-a-glance "what's free" view, not a second place to read earnings.
+// Kasia's Airbnb-admin view gets a different, per-booking coloured version of
+// this calendar next.
+const CALENDAR_PALETTE = ['#e07a5f','#81b29a','#f2cc8f','#577399','#bc715c','#8a8fbd','#2a9d8f','#c38e70'];
+function colorForBooking(id){
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+  return CALENDAR_PALETTE[h % CALENDAR_PALETTE.length];
+}
+
+function startOfWeek(d){
+  const date = new Date(d);
+  const day = (date.getDay() + 6) % 7; // Monday = 0
+  date.setDate(date.getDate() - day);
+  date.setHours(0, 0, 0, 0);
+  return date;
+}
+function addDays(d, n){ const r = new Date(d); r.setDate(r.getDate() + n); return r; }
+function isoDate(d){
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+let calendarWeekStart = startOfWeek(new Date());
+let lastBookings = [];
+
+function renderCalendar(docs){
+  lastBookings = docs;
+  const panel = document.getElementById('calendar-panel');
+  if (panel.classList.contains('hidden')) return; // viewer role: nothing to draw yet
+  const container = document.getElementById('calendar');
+  const isAdmin = actor.role === 'admin';
+
+  let visible = docs.filter(d => d.data.checkin && d.data.checkout);
+  if (!isAdmin) visible = visible.filter(d => (d.data.source || '') === 'Airbnb');
+
+  const days = [...Array(7)].map((_, i) => addDays(calendarWeekStart, i));
+  document.getElementById('cal-week-label').textContent =
+    `${days[0].getDate()} ${MONTH_NAMES[days[0].getMonth()]} \u2013 ${days[6].getDate()} ${MONTH_NAMES[days[6].getMonth()]}`;
+
+  const apartments = ['GG', 'G4', 'WI', 'S2'];
+  const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const todayIso = isoDate(new Date());
+
+  let html = '<div class="grid" style="grid-template-columns: 56px repeat(7, minmax(84px,1fr)); gap:4px;">';
+  html += '<div></div>';
+  days.forEach((d, i) => {
+    const isToday = isoDate(d) === todayIso;
+    html += `<div class="text-center font-heading text-[10px] uppercase tracking-[0.12em] ${isToday ? 'text-terracotta' : 'text-foreground/55'}">${dayNames[i]}<br><span class="num text-[13px] ${isToday ? 'text-terracotta' : 'text-foreground'}">${d.getDate()}</span></div>`;
+  });
+  apartments.forEach(apt => {
+    html += `<div class="flex items-center font-heading text-[12px] font-bold">${escapeHtml(apt)}</div>`;
+    days.forEach(day => {
+      const iso = isoDate(day);
+      const booking = visible.find(d => d.data.apartment === apt && iso >= d.data.checkin && iso < d.data.checkout);
+      if (booking){
+        const b = booking.data;
+        const bg = isAdmin ? '#4b4541' : colorForBooking(booking.id);
+        const label = isAdmin ? 'Blocked' : `${escapeHtml(b.guest)}<br>${escapeHtml(b.amount)}`;
+        html += `<div class="rounded-[6px] px-1.5 py-2 text-[10px] leading-tight text-white" style="background:${bg}" title="${escapeHtml(b.dates || formatDateRange(b.checkin, b.checkout))}">${label}</div>`;
+      } else {
+        html += '<div class="rounded-[6px] border border-border/50 bg-background/60"></div>';
+      }
+    });
+  });
+  html += '</div>';
+  container.innerHTML = html;
+}
+
 function renderRows(docs){
   const tbody = document.getElementById('rows');
   const emptyNote = document.getElementById('empty-note');
@@ -334,11 +436,22 @@ async function loadBookings(){
   }
   try {
     const snap = await db.collection('bookings').get();
-    renderRows(snap.docs.map(d => ({ id: d.id, data: d.data() })));
+    const docs = snap.docs.map(d => ({ id: d.id, data: d.data() }));
+    renderRows(docs);
+    renderCalendar(docs);
   } catch(e){
     document.getElementById('form-status').textContent = 'Could not load bookings: ' + (e && e.message ? e.message : e);
   }
 }
+
+document.getElementById('cal-prev').addEventListener('click', () => {
+  calendarWeekStart = addDays(calendarWeekStart, -7);
+  renderCalendar(lastBookings);
+});
+document.getElementById('cal-next').addEventListener('click', () => {
+  calendarWeekStart = addDays(calendarWeekStart, 7);
+  renderCalendar(lastBookings);
+});
 
 document.getElementById('booking-form').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -347,11 +460,19 @@ document.getElementById('booking-form').addEventListener('submit', async (e) => 
   if (!db){ status.textContent = 'Not signed in — can\u2019t save.'; return; }
   const fd = new FormData(e.target);
   const id = 'b' + Date.now() + Math.random().toString(36).slice(2,7);
+  const checkin = fd.get('checkin');
+  const checkout = fd.get('checkout');
+  if (checkout <= checkin){
+    status.textContent = 'Check-out has to be after check-in.';
+    return;
+  }
   try {
     await db.doc('bookings/' + id).set({
       guest: fd.get('guest'),
       apartment: fd.get('apartment'),
-      dates: fd.get('dates'),
+      checkin: checkin,
+      checkout: checkout,
+      dates: formatDateRange(checkin, checkout),
       amount: fd.get('amount'),
       note: fd.get('note') || '',
       source: fd.get('source') || 'Direct (outside Airbnb)',
