@@ -1,22 +1,43 @@
-# Free Wi-Fi, Dear Price
+# Stay-in-Berlin — holiday apartments
 
-Second in the Eriu Technology security-awareness series. A plain-language blog post on **public and rogue Wi-Fi** — evil-twin hotspots, man-in-the-middle, and why you never bank at the airport gate. Awareness and defence only.
+Private pitch build: a direct-booking site for ten Berlin holiday flats
+(four shown), aimed at the real owners (Alan & Kasia, "StayBearlin") —
+demonstrating a direct-booking model that skips Airbnb's commission.
 
-## Contents
+**Not the live StayBearlin site.** Internal concept, not shown publicly.
 
-| File | What it is |
-|------|------------|
-| `index.html` | The blog post as a styled web page — the GitHub Pages landing page. |
-| `poster.html` | The standalone poster on its own page (linked from the article). |
-| `free_wifi_dear_price.png` | The poster graphic, 1800×3932, used as the article's hero image. |
-| `free_wifi_dear_price.md` | The post in Markdown with front-matter, for any other blog/CMS. |
+## What's here
+- `index.html` — the public site: apartments, neighbourhoods, an owner
+  quote (draft — not yet confirmed as something they actually said),
+  and a real enquiry form (Netlify Forms).
+- `checkout.html` — a clearly-labelled **demo** checkout (nothing is
+  charged, stored or sent anywhere). Real Stripe checkout is planned.
+- `admin.html` — password-gated host dashboard, two roles:
+  - **Hunky-dory admin** — full view: all bookings, Stripe/Airbnb totals,
+    add-booking form, the Berlin/Bearlin hero toggle.
+  - **Airbnb admin** — Airbnb bookings and totals only.
+  The password check is a plain string in the page's own code — fine
+  for a private pitch, not real security. See `netlify/functions/` below
+  for the real fix.
+- `netlify/functions/` + `netlify.toml` — Netlify Functions backend
+  scaffold: `bookings.js` (Netlify Blobs-backed bookings API, meant to
+  replace `admin.html`'s Claude-only storage) and `stripe-webhook.js`
+  (inert stub until `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` are
+  set as Netlify environment variables — never committed here).
 
-## Published
+## Deploying
+Drag-and-drop this repo's contents onto Netlify, or connect this repo
+directly for git-based deploys. `netlify.toml` points `publish` at the
+repo root and wires up `/api/bookings` and `/api/stripe-webhook`.
 
-With GitHub Pages enabled (Settings → Pages → Deploy from a branch → `main` / root), the article goes live at your repo's Pages URL. `index.html` is the landing page (the article); `poster.html` is the poster on its own.
+Any other static host (GitHub Pages, etc.) serves `index.html` and
+`checkout.html` fine, but the enquiry form, the live bookings table and
+Stripe need Netlify specifically.
 
-## The series house style
-
-Story-led Jerry-voice intro → one-page poster → plain-English explainer, in the Eriu dark/cyan/amber look. First piece: **Plug & Prey** (BadUSB). This one: **Free Wi-Fi, Dear Price**.
-
-— *Eriu Technology*
+## Still open
+- Real Airbnb listing IDs for GG/G4/WI/S2, to replace the current
+  "Full listing" links (which point at the real staybearlin.com pages
+  as a safe interim step).
+- The owner quote on the homepage — confirm wording or remove.
+- Impressum / privacy policy / font-loading consent for a real German
+  business — not drafted here.
