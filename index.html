@@ -363,11 +363,67 @@
 
   <!-- contact -->
   <section id="contact" class="bg-accent text-accent-foreground">
-    <div class="container-x grid-12 gap-y-8 py-16 sm:py-20 lg:items-end">
+    <div class="container-x grid-12 gap-y-8 pt-16 sm:pt-20">
       <div class="lg:col-span-8">
         <p class="font-heading text-[10px] font-semibold uppercase tracking-[0.26em] text-foreground/55">Book direct</p>
         <h2 class="mt-4 font-heading text-[clamp(2rem,5.6vw,4.4rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.045em]">No platform<br>fees. Just us.</h2>
       </div>
+
+      <!-- apartment carousel -->
+      <div class="lg:col-span-12">
+        <div class="flex items-center justify-between gap-4">
+          <p class="max-w-sm text-[13px] leading-relaxed text-foreground/60">Four apartments, each with its own front door. Swipe through, then send an enquiry for the one you want.</p>
+          <div class="flex shrink-0 gap-2">
+            <button type="button" id="apt-carousel-prev" aria-label="Previous apartment" class="flex h-9 w-9 items-center justify-center rounded-full border border-foreground/25 text-foreground/70 transition-colors hover:border-foreground hover:text-foreground">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+            </button>
+            <button type="button" id="apt-carousel-next" aria-label="Next apartment" class="flex h-9 w-9 items-center justify-center rounded-full border border-foreground/25 text-foreground/70 transition-colors hover:border-foreground hover:text-foreground">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="apt-carousel" class="mt-5 flex gap-4 overflow-x-auto pb-4" style="scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;">
+
+          <a href="#apartments" data-apt="GG" class="group block w-[220px] shrink-0 sm:w-[240px]" style="scroll-snap-align: start;">
+            <div class="frame relative overflow-hidden rounded-[6px]">
+              <img src="images/gg-studio.jpg" alt="Grellstraße Garden Studio" class="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
+              <span class="absolute left-2.5 top-2.5 bg-background/95 px-2 py-1 font-heading text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground">GG</span>
+            </div>
+            <p class="mt-2.5 font-heading text-[14px] font-bold leading-tight text-foreground">Grellstraße Garden Studio</p>
+            <p class="mt-1 text-[12px] text-foreground/60">Prenzlauer Berg · <span class="num">€89</span>/night</p>
+          </a>
+
+          <a href="#apartments" data-apt="G4" class="group block w-[220px] shrink-0 sm:w-[240px]" style="scroll-snap-align: start;">
+            <div class="frame relative overflow-hidden rounded-[6px]">
+              <img src="images/g4-apartment.jpg" alt="Grellstraße Garden Apartment" class="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
+              <span class="absolute left-2.5 top-2.5 bg-background/95 px-2 py-1 font-heading text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground">G4</span>
+            </div>
+            <p class="mt-2.5 font-heading text-[14px] font-bold leading-tight text-foreground">Grellstraße Garden Apartment</p>
+            <p class="mt-1 text-[12px] text-foreground/60">Prenzlauer Berg · <span class="num">€139</span>/night</p>
+          </a>
+
+          <a href="#apartments" data-apt="WI" class="group block w-[220px] shrink-0 sm:w-[240px]" style="scroll-snap-align: start;">
+            <div class="frame relative overflow-hidden rounded-[6px]">
+              <img src="images/wi-studio.jpg" alt="Wichertstraße WI" class="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
+              <span class="absolute left-2.5 top-2.5 bg-background/95 px-2 py-1 font-heading text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground">WI</span>
+            </div>
+            <p class="mt-2.5 font-heading text-[14px] font-bold leading-tight text-foreground">Wichertstraße WI</p>
+            <p class="mt-1 text-[12px] text-foreground/60">Prenzlauer Berg · <span class="num">€92</span>/night</p>
+          </a>
+
+          <a href="#apartments" data-apt="S2" class="group block w-[220px] shrink-0 sm:w-[240px]" style="scroll-snap-align: start;">
+            <div class="frame relative overflow-hidden rounded-[6px]">
+              <img src="images/s2-apartment.jpg" alt="Straßmannstraße S2" class="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]">
+              <span class="absolute left-2.5 top-2.5 bg-background/95 px-2 py-1 font-heading text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground">S2</span>
+            </div>
+            <p class="mt-2.5 font-heading text-[14px] font-bold leading-tight text-foreground">Straßmannstraße S2</p>
+            <p class="mt-1 text-[12px] text-foreground/60">Friedrichshain · <span class="num">€129</span>/night</p>
+          </a>
+
+        </div>
+      </div>
+
       <div class="lg:col-span-4 lg:pb-2">
         <p class="max-w-sm text-[14.5px] leading-relaxed text-foreground/75">Send an enquiry with your dates and we will reply with availability, the exact rate and the door code details. Nothing is charged online.</p>
 
@@ -459,15 +515,15 @@
       <p>Private pitch preview · <span class="num text-background/60">v1.2</span> · internal concept, not the live site</p>
       <p>Enquiries are requests, not confirmed reservations. Rates shown are indicative demonstration figures.</p>
     </div>
-    <div class="mt-5 border-t border-background/10 pt-5 text-[11px] leading-relaxed text-background/35">
-      <p class="font-heading text-[9px] font-semibold uppercase tracking-[0.2em] text-background/40">Version history</p>
+    <details class="mt-5 border-t border-background/10 pt-5 text-[11px] leading-relaxed text-background/35">
+      <summary class="cursor-pointer select-none font-heading text-[9px] font-semibold uppercase tracking-[0.2em] text-background/40 hover:text-background/60">Version history</summary>
       <dl class="mt-2 space-y-1">
         <div class="flex gap-2"><dt class="num shrink-0 text-background/50">v1.0</dt><dd>First structural pass — real base44 layout and copy, no booking logic.</dd></div>
         <div class="flex gap-2"><dt class="num shrink-0 text-background/50">v1.1</dt><dd>Admin dashboard with real shared bookings, Berlin/Bearlin hero toggle, full-listing links, direct-checkout preview, Stay-in-Berlin lockup.</dd></div>
         <div class="flex gap-2"><dt class="num shrink-0 text-background/50">v1.2</dt><dd>Real enquiry form (Netlify Forms) in place of mailto links, with email fallback; fixed two small bugs found in a QA pass.</dd></div>
         <div class="flex gap-2"><dt class="num shrink-0 text-background/50">v1.3</dt><dd>Planned — Airbnb sync, live Stripe checkout, Stay-in-Berlin branding on the Stripe page.</dd></div>
       </dl>
-    </div>
+    </details>
   </div>
 </footer>
 
@@ -498,6 +554,19 @@ document.querySelectorAll('[data-apt]').forEach(function(card){
     stripe.target = '';
   }
 });
+
+var aptCarousel = document.getElementById('apt-carousel');
+if (aptCarousel) {
+  var scrollByCard = function(dir){
+    var card = aptCarousel.querySelector('a');
+    var step = card ? (card.getBoundingClientRect().width + 16) : 240; // card width + gap-4
+    aptCarousel.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
+  var prevBtn = document.getElementById('apt-carousel-prev');
+  var nextBtn = document.getElementById('apt-carousel-next');
+  if (prevBtn) prevBtn.addEventListener('click', function(){ scrollByCard(-1); });
+  if (nextBtn) nextBtn.addEventListener('click', function(){ scrollByCard(1); });
+}
 
 var enquiryForm = document.getElementById('enquiry-form');
 if (enquiryForm) {
