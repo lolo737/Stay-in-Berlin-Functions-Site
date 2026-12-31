@@ -126,7 +126,7 @@
       <div><span class="field-label">Guest</span><input name="guest" required class="date-field mt-2 px-3 font-heading text-[14px]" placeholder="Name or initials"></div>
       <div><span class="field-label">Apartment</span>
         <select name="apartment" class="date-field mt-2 px-3 font-heading text-[14px]">
-          <option>GG</option><option>G4</option><option>WI</option><option>S2</option>
+          <option>GG</option><option>GS</option><option>G3</option><option>G4</option><option>D1</option><option>D2</option><option>WI</option><option>S1</option><option>S2</option><option>SO</option>
         </select>
       </div>
       <div><span class="field-label">Check-in</span><input type="date" name="checkin" required class="date-field mt-2 px-3 font-heading text-[14px]"></div>
@@ -362,7 +362,7 @@ function renderCalendar(docs){
   document.getElementById('cal-week-label').textContent =
     `${days[0].getDate()} ${MONTH_NAMES[days[0].getMonth()]} \u2013 ${days[6].getDate()} ${MONTH_NAMES[days[6].getMonth()]}`;
 
-  const apartments = ['GG', 'G4', 'WI', 'S2'];
+  const apartments = ['GG', 'GS', 'G3', 'G4', 'D1', 'D2', 'WI', 'S1', 'S2', 'SO'];
   const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   const todayIso = isoDate(new Date());
 
